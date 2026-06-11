@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RPG-echec | Le Jeu d'Échecs RPG</title>
+    <!-- Google Fonts for Fantasy and Modern styles -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <!-- Header / Bar de statut supérieure -->
+        <header class="game-header">
+            <h1 class="game-title">RPG ECHEC</h1>
+            <div class="turn-display">
+                <span class="turn-label">TOUR :</span>
+                <span id="current-turn" class="turn-value player-white">BLANCS</span>
+            </div>
+            <div class="mana-display-global">
+                <span>Mana Tour : <span id="white-mana-pool" class="mana-val">10</span> / <span id="black-mana-pool" class="mana-val">10</span></span>
+            </div>
+        </header>
+
+        <!-- Zone de Jeu Principale -->
+        <main class="game-layout">
+            <!-- Panneau de Gauche : Journal et Contrôles -->
+            <section class="panel left-panel">
+                <div class="panel-header">CONTROLES & LOGS</div>
+                <div class="controls-group">
+                    <button id="btn-new-game" class="btn btn-primary">Nouveau Jeu</button>
+                    <button id="btn-toggle-sound" class="btn btn-secondary">🔊 Son On</button>
+                    <button id="btn-show-rules" class="btn btn-secondary">📜 Règles</button>
+                </div>
+                <div class="log-container">
+                    <div class="panel-subheader">Journal de Combat</div>
+                    <div id="battle-log" class="battle-log">
+                        <div class="log-entry system">[Système] Bienvenue dans RPG-echec ! Cliquez sur une pièce pour voir ses compétences.</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Centre : Plateau de Jeu -->
+            <section class="board-container">
+                <div class="board-wrapper">
+                    <!-- Rangs verticaux (1-8) et colonnes horizontales (A-H) -->
+                    <div class="board-border">
+                        <div id="board" class="board"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Panneau de Droite : Fiche de Personnage / Stats -->
+            <section class="panel right-panel">
+                <div class="panel-header">FICHE DE PERSONNAGE</div>
+                <div id="char-sheet" class="char-sheet empty">
+                    <div class="empty-message">Sélectionnez une pièce sur le plateau pour inspecter ses statistiques et utiliser ses compétences.</div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal des Règles -->
+    <div id="rules-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Règles de RPG-echec</h2>
+            <div class="rules-body">
+                <h3>Le Concept</h3>
+                <p>RPG-echec fusionne les règles de déplacement des échecs classiques avec les caractéristiques d'un jeu de rôle. Les pièces ont des points de vie (PV), du mana et des niveaux.</p>
+                
+                <h3>Combat (Attaque standard)</h3>
+                <p>Pour attaquer une pièce adverse, déplacez votre pièce sur sa case (comme aux échecs classiques). Cela lance un assaut :</p>
+                <ul>
+                    <li>Votre pièce inflige des dégâts physiques (ATK) à la cible.</li>
+                    <li>Si les PV de la cible descendent à 0, elle meurt, est retirée du plateau, et votre pièce prend sa place.</li>
+                    <li>Si la cible survit, elle subit les dégâts mais reste sur sa case. Votre pièce <strong>subit un rebond</strong> et retourne sur sa case de départ.</li>
+                </ul>
+
+                <h3>Mana & Compétences Actives</h3>
+                <p>Chaque pièce dispose de mana et de compétences uniques qu'elle peut utiliser <strong>à la place</strong> d'un mouvement standard. Cliquer sur un bouton de compétence sur la fiche de personnage (à droite) puis sélectionnez la cible valide (case en surbrillance bleue ou rouge).</p>
+                
+                <h3>Progression & Victoire</h3>
+                <ul>
+                    <li>Infliger des dégâts ou soigner octroie de l'XP. À chaque niveau gagné, les PV Max et l'ATK augmentent.</li>
+                    <li>La partie se termine lorsque le <strong>Roi adverse meurt</strong> (ses PV tombent à 0). Il n'y a pas d'échec et mat traditionnel, vous devez le vaincre physiquement !</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module" src="app.js"></script>
+</body>
+</html>
